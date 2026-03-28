@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2019 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2019 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -53,10 +53,10 @@ void UpdateCheckDialog::showUpdateCheckResponse(bool hasUpdate, const QString& v
     } else if (hasUpdate) {
         m_ui->statusLabel->setText(
             tr("<strong>A new version is available.</strong><br/>"
-               "KeePassXC %1 can be <a href=\"https://keepassxc.org/download/\">downloaded here</a>.")
+               "SSHeepass %1 can be <a href=\"https://keepassxc.org/download/\">downloaded here</a>.")
                 .arg(version, KEEPASSXC_VERSION));
     } else {
-        m_ui->statusLabel->setText(tr("You have the latest version of KeePassXC"));
+        m_ui->statusLabel->setText(tr("You have the latest version of SSHeepass"));
     }
 }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2024 KeePassXC Team <team@keepassxc.org>
+ * Copyright (C) 2024 SSHeepass Team <team@keepassxc.org>
  * Copyright (C) 2010 Felix Geyer <debfx@fobos.de>
  *
  * This program is free software: you can redistribute it and/or modify
@@ -54,6 +54,7 @@
 #include "gui/group/EditGroupWidget.h"
 #include "gui/group/GroupView.h"
 #include "gui/reports/ReportsDialog.h"
+#include "gui/SshTerminalWidget.h"
 #include "gui/tag/TagView.h"
 #include "gui/widgets/ElidedLabel.h"
 #include "keeshare/KeeShare.h"
@@ -717,6 +718,57 @@ void DatabaseWidget::copyUsername()
     auto currentEntry = currentSelectedEntry();
     if (currentEntry) {
         setClipboardTextAndMinimize(currentEntry->resolveMultiplePlaceholders(currentEntry->username()));
+    }
+}
+
+void DatabaseWidget::connectSsh()
+{
+    auto currentEntry = currentSelectedEntry();
+    if (currentEntry) {
+        QString hostStr = currentEntry->resolveMultiplePlaceholders(currentEntry->url());
+        QString user = currentEntry->resolveMultiplePlaceholders(currentEntry->username());
+        QString pass = currentEntry->resolveMultiplePlaceholders(currentEntry->password());
+        
+        QString host = hostStr;
+        int port = 22;
+        QUrl sshUrl(hostStr);
+        if (sshUrl.isValid() && !sshUrl.scheme().isEmpty()) {
+            host = sshUrl.host();
+            if (sshUrl.port() > 0) {
+                port = sshUrl.port();
+            }
+            if (!sshUrl.userName().isEmpty() && user.isEmpty()) {
+                user = sshUrl.userName();
+            }
+        } else if (hostStr.contains(QLatin1Char(':'))) {
+            QStringList parts = hostStr.split(QLatin1Char(':'));
+            host = parts.first();
+            bool ok;
+            int p = parts.last().toInt(&ok);
+            if (ok && p > 0) {
+                port = p;
+            }
+        }
+        
+        QByteArray privKey;
+        auto attachments = currentEntry->attachments();
+        if (attachments && !attachments->isEmpty()) {
+            QStringList keys = attachments->keys();
+            for (const QString& key : keys) {
+                if (key.startsWith(QLatin1String("id_")) || key.endsWith(QLatin1String(".pem"))) {
+                    privKey = attachments->value(key);
+                    break;
+                }
+            }
+            if (privKey.isEmpty() && !keys.isEmpty()) {
+                privKey = attachments->value(keys.first());
+            }
+        }
+        
+        SshTerminalWidget* term = new SshTerminalWidget();
+        term->connectToHost(host, port, user, pass, privKey);
+        term->resize(800, 600);
+        term->show();
     }
 }
 
@@ -2531,7 +2583,7 @@ bool DatabaseWidget::save()
         // Saving failed 3 times, issue a warning and attempt to resolve
         auto result = MessageBox::question(this,
                                            tr("Disable safe saves?"),
-                                           tr("KeePassXC has failed to save the database multiple times. "
+                                           tr("SSHeepass has failed to save the database multiple times. "
                                               "This is likely caused by file sync services holding a lock on "
                                               "the save file.\nDisable safe saves and try again?"),
                                            MessageBox::Disable | MessageBox::Cancel,

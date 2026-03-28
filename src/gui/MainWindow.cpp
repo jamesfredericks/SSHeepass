@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2024 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2024 SSHeepass Team <team@keepassxc.org>
  *  Copyright (C) 2010 Felix Geyer <debfx@fobos.de>
  *
  *  This program is free software: you can redistribute it and/or modify
@@ -79,7 +79,7 @@
 #include "mainwindowadaptor.h"
 #endif
 
-const QString MainWindow::BaseWindowTitle = "KeePassXC";
+const QString MainWindow::BaseWindowTitle = "SSHeepass";
 
 MainWindow* g_MainWindow = nullptr;
 MainWindow* getMainWindow()
@@ -159,6 +159,8 @@ MainWindow::MainWindow()
     m_entryContextMenu->addSeparator();
     m_entryContextMenu->addAction(m_ui->actionEntryOpenUrl);
     m_entryContextMenu->addAction(m_ui->actionEntryDownloadIcon);
+    m_actionConnectSsh = new QAction(icons()->icon("utilities-terminal"), tr("Connect via SSH..."), this);
+    m_entryContextMenu->addAction(m_actionConnectSsh);
     m_entryContextMenu->addSeparator();
     m_entryContextMenu->addAction(m_ui->actionEntryAddToAgent);
     m_entryContextMenu->addAction(m_ui->actionEntryRemoveFromAgent);
@@ -537,6 +539,7 @@ MainWindow::MainWindow()
         m_ui->actionEntryAutoTypeURLEnter, SIGNAL(triggered()), SLOT(performAutoTypeURLEnter()));
     m_actionMultiplexer.connect(m_ui->actionEntryOpenUrl, SIGNAL(triggered()), SLOT(openUrl()));
     m_actionMultiplexer.connect(m_ui->actionEntryDownloadIcon, SIGNAL(triggered()), SLOT(downloadSelectedFavicons()));
+    m_actionMultiplexer.connect(m_actionConnectSsh, SIGNAL(triggered()), SLOT(connectSsh()));
 #ifdef WITH_XC_SSHAGENT
     m_actionMultiplexer.connect(m_ui->actionEntryAddToAgent, SIGNAL(triggered()), SLOT(addToAgent()));
     m_actionMultiplexer.connect(m_ui->actionEntryRemoveFromAgent, SIGNAL(triggered()), SLOT(removeFromAgent()));
@@ -652,17 +655,17 @@ MainWindow::MainWindow()
 #endif
 #if defined(KEEPASSXC_BUILD_TYPE_SNAPSHOT)
     if (config()->get(Config::Messages_HidePreReleaseWarning) != KEEPASSXC_VERSION) {
-        m_ui->globalMessageWidget->showMessage(
-            tr("WARNING: You are using an unstable build of KeePassXC.\n"
-               "There is a high risk of corruption, maintain a backup of your databases.\n"
-               "This version is not meant for production use."),
-            MessageWidget::Warning,
-            -1);
+//        m_ui->globalMessageWidget->showMessage(
+//            tr("WARNING: You are using an unstable build of SSHeepass.\n"
+//               "There is a high risk of corruption, maintain a backup of your databases.\n"
+//               "This version is not meant for production use."),
+//            MessageWidget::Warning,
+//            -1);
     }
 #elif defined(KEEPASSXC_BUILD_TYPE_PRE_RELEASE)
     if (config()->get(Config::Messages_HidePreReleaseWarning) != KEEPASSXC_VERSION) {
         m_ui->globalMessageWidget->showMessage(
-            tr("NOTE: You are using a pre-release version of KeePassXC.\n"
+            tr("NOTE: You are using a pre-release version of SSHeepass.\n"
                "Expect some bugs and minor issues, this version is meant for testing purposes."),
             MessageWidget::Information,
             -1);
@@ -1134,7 +1137,7 @@ void MainWindow::performUpdateCheck()
         auto result =
             MessageBox::question(this,
                                  tr("Check for updates on startup?"),
-                                 tr("Would you like KeePassXC to check for updates on startup?") + "\n\n"
+                                 tr("Would you like SSHeepass to check for updates on startup?") + "\n\n"
                                      + tr("You can always check for updates manually from the application menu."),
                                  MessageBox::Yes | MessageBox::No,
                                  MessageBox::Yes);
@@ -1590,7 +1593,7 @@ void MainWindow::updateTrayIcon()
             menu->addAction(m_ui->actionLockAllDatabases);
 
 #ifdef Q_OS_MACOS
-            auto actionQuit = new QAction(tr("Quit KeePassXC"), menu);
+            auto actionQuit = new QAction(tr("Quit SSHeepass"), menu);
             connect(actionQuit, SIGNAL(triggered()), SLOT(appExit()));
             menu->addAction(actionQuit);
 #else
@@ -1611,7 +1614,7 @@ void MainWindow::updateTrayIcon()
 
         if (!isTrayIconEnabled() || !QSystemTrayIcon::isSystemTrayAvailable()) {
             // Try to show tray icon after 5 seconds, try 5 times
-            // This can happen if KeePassXC starts before the system tray is available
+            // This can happen if SSHeepass starts before the system tray is available
             static int trayIconAttempts = 0;
             if (trayIconAttempts < 5) {
                 QTimer::singleShot(5000, this, &MainWindow::updateTrayIcon);

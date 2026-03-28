@@ -1,6 +1,6 @@
 /*
  *  Copyright (C) 2013 Francois Ferrand
- *  Copyright (C) 2017 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2017 SSHeepass Team <team@keepassxc.org>
  *  Copyright (C) 2020 Aetf <aetf@unlimitedcodeworks.xyz>
  *
  *  This program is free software: you can redistribute it and/or modify
@@ -83,7 +83,7 @@ AccessControlDialog::AccessControlDialog(QWindow* parent,
 
     QString tooltip = QStringLiteral("<p align='justify'>%1</p>")
                           .arg(tr("Your decision will be remembered for the duration while both the requesting client "
-                                  "AND KeePassXC are running."));
+                                  "AND SSHeepass are running."));
 
     m_rememberCheck = new QCheckBox(tr("Remember"), this);
     m_rememberCheck->setObjectName("rememberCheck"); // for testing

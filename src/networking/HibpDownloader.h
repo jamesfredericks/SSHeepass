@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2020 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2020 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@
 #include <QObject>
 
 #ifndef WITH_XC_NETWORKING
-#error This file requires KeePassXC to be built with network support.
+#error This file requires SSHeepass to be built with network support.
 #endif
 
 class QNetworkReply;

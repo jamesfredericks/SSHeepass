@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2020 KeePassXC Team <team@keepassxc.org>
+ * Copyright (C) 2020 SSHeepass Team <team@keepassxc.org>
  * Copyright (C) 2019 Andrew Richards
  *
  * Derived from Phantomstyle and relicensed under the GPLv2 or v3.

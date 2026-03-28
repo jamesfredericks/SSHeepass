@@ -15,5 +15,10 @@
 
 if(WITH_XC_YUBIKEY)
     add_subdirectory(ykcore)
-    set(thirdparty_LIBRARIES ${thirdparty_LIBRARIES} ykcore PARENT_SCOPE)
+    list(APPEND local_libs ykcore)
 endif()
+
+add_subdirectory(qtermwidget)
+list(APPEND local_libs qtermwidget5)
+
+set(thirdparty_LIBRARIES ${thirdparty_LIBRARIES} ${local_libs} PARENT_SCOPE)

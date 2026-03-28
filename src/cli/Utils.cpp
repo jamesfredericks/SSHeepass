@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2017 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2017 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -162,7 +162,7 @@ namespace Utils
             }
 
             if (fileKey->type() != FileKey::KeePass2XMLv2 && fileKey->type() != FileKey::Hashed) {
-                err << QObject::tr("WARNING: You are using an old key file format which KeePassXC may\n"
+                err << QObject::tr("WARNING: You are using an old key file format which SSHeepass may\n"
                                    "stop supporting in the future.\n\n"
                                    "Please consider generating a new key file.")
                     << Qt::endl;

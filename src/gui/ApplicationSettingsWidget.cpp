@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2023 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2023 SSHeepass Team <team@keepassxc.org>
  *  Copyright (C) 2012 Felix Geyer <debfx@fobos.de>
  *
  *  This program is free software: you can redistribute it and/or modify
@@ -538,7 +538,7 @@ void ApplicationSettingsWidget::resetSettings()
 
 void ApplicationSettingsWidget::importSettings()
 {
-    auto file = fileDialog()->getOpenFileName(this, tr("Import KeePassXC Settings"), {}, "*.ini");
+    auto file = fileDialog()->getOpenFileName(this, tr("Import SSHeepass Settings"), {}, "*.ini");
     if (file.isEmpty()) {
         return;
     }
@@ -555,7 +555,7 @@ void ApplicationSettingsWidget::importSettings()
 
 void ApplicationSettingsWidget::exportSettings()
 {
-    auto file = fileDialog()->getSaveFileName(this, tr("Export KeePassXC Settings"), {}, "*.ini");
+    auto file = fileDialog()->getSaveFileName(this, tr("Export SSHeepass Settings"), {}, "*.ini");
     if (file.isEmpty()) {
         return;
     }

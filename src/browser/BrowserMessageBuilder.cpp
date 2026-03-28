@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2023 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2023 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -109,7 +109,7 @@ QString BrowserMessageBuilder::getErrorMessage(const int errorCode) const
     case ERROR_KEEPASS_CANNOT_ENCRYPT_MESSAGE:
         return QObject::tr("Message encryption failed.");
     case ERROR_KEEPASS_ASSOCIATION_FAILED:
-        return QObject::tr("KeePassXC association failed, try again");
+        return QObject::tr("SSHeepass association failed, try again");
     case ERROR_KEEPASS_ENCRYPTION_KEY_UNRECOGNIZED:
         return QObject::tr("Encryption key is not recognized");
     case ERROR_KEEPASS_INCORRECT_ACTION:

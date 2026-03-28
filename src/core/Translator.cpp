@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2017 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2017 SSHeepass Team <team@keepassxc.org>
  *  Copyright (C) 2014 Felix Geyer <debfx@fobos.de>
  *
  *  This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,7 @@
 #include "core/Resources.h"
 
 /**
- * Install all KeePassXC and Qt translators.
+ * Install all SSHeepass and Qt translators.
  */
 void Translator::installTranslators(const QString& uiLanguage)
 {
@@ -55,7 +55,7 @@ void Translator::installTranslators(const QString& uiLanguage)
 }
 
 /**
- * Install KeePassXC translator.
+ * Install SSHeepass translator.
  *
  * @param languages priority-ordered list of languages
  * @param path absolute search path

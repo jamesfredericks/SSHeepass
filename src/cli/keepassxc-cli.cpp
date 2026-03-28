@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2020 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2020 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -197,7 +197,7 @@ int main(int argc, char** argv)
     }
     QCommandLineParser parser;
 
-    QString description("KeePassXC command line interface.");
+    QString description("SSHeepass command line interface.");
     description = description.append(QObject::tr("\n\nAvailable commands:\n"));
     for (auto& command : Commands::getCommands()) {
         description = description.append(command->getDescriptionLine());

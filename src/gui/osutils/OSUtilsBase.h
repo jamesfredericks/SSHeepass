@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021 KeePassXC Team <team@keepassxc.org>
+ * Copyright (C) 2021 SSHeepass Team <team@keepassxc.org>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -42,12 +42,12 @@ public:
     virtual bool isStatusBarDark() const = 0;
 
     /**
-     * @return KeePassXC set to launch at system startup (autostart).
+     * @return SSHeepass set to launch at system startup (autostart).
      */
     virtual bool isLaunchAtStartupEnabled() const = 0;
 
     /**
-     * @param enable Add or remove KeePassXC from system autostart.
+     * @param enable Add or remove SSHeepass from system autostart.
      */
     virtual void setLaunchAtStartup(bool enable) = 0;
 

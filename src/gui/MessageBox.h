@@ -1,6 +1,6 @@
 /*
  *  Copyright (C) 2013 Felix Geyer <debfx@fobos.de>
- *  Copyright (C) 2018 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2018 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -48,7 +48,7 @@ public:
         Retry = 1 << 17,
         Ignore = 1 << 18,
 
-        // KeePassXC Buttons
+        // SSHeepass Buttons
         Overwrite = 1 << 19,
         Delete = 1 << 20,
         Move = 1 << 21,
@@ -60,7 +60,7 @@ public:
         Continue = 1 << 27,
         ContinueWithWeakPass = 1 << 28,
 
-        // Internal loop markers. Update Last when new KeePassXC button is added
+        // Internal loop markers. Update Last when new SSHeepass button is added
         First = Ok,
         Last = ContinueWithWeakPass,
     };

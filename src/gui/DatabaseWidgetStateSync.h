@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018 KeePassXC Team <team@keepassxc.org>
+ * Copyright (C) 2018 SSHeepass Team <team@keepassxc.org>
  * Copyright (C) 2014 Felix Geyer <debfx@fobos.de>
  * Copyright (C) 2014 Florian Geyer <blueice@fobos.de>
  *

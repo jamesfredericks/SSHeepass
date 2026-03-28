@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2020 KeePassXC Team <team@keepassxc.org>
+ * Copyright (C) 2020 SSHeepass Team <team@keepassxc.org>
  * Copyright (C) 2019 Andrew Richards
  *
  * Derived from Phantomstyle and relicensed under the GPLv2 or v3.
@@ -100,7 +100,7 @@ protected:
     /**
      * Whether to draw a native macOS toolbar or fill it with a solid color instead.
      * Can be set to false to avoid mixed themes if the OS theme isn't the same as
-     * the KeePassXC application theme.
+     * the SSHeepass application theme.
      */
     bool m_drawNativeMacOsToolBar = true;
 #endif

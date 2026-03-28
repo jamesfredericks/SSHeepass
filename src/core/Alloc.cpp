@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2019 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2019 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -29,7 +29,7 @@
 #endif
 
 #if defined(NDEBUG) && !defined(__cpp_sized_deallocation)
-#warning "KeePassXC is being compiled without sized deallocation support. Deletes may be slow."
+#warning "SSHeepass is being compiled without sized deallocation support. Deletes may be slow."
 #endif
 
 /**

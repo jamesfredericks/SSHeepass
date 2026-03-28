@@ -32,7 +32,7 @@
    <item>
     <widget class="QCheckBox" name="enableBrowserSupport">
      <property name="toolTip">
-      <string>This is required for accessing your databases with KeePassXC-Browser</string>
+      <string>This is required for accessing your databases with SSHeepass-Browser</string>
      </property>
      <property name="text">
       <string>Enable browser integration</string>
@@ -333,7 +333,7 @@
        <item>
         <widget class="QCheckBox" name="updateBinaryPath">
          <property name="toolTip">
-          <string>Updates KeePassXC or keepassxc-proxy binary path automatically to native messaging scripts on startup.</string>
+          <string>Updates SSHeepass or keepassxc-proxy binary path automatically to native messaging scripts on startup.</string>
          </property>
          <property name="text">
           <string>Update native messaging manifest files at startup</string>
@@ -356,7 +356,7 @@
           <string>Use a custom proxy location if you installed a proxy manually.</string>
          </property>
          <property name="text">
-          <string comment="Meant is the proxy for KeePassXC-Browser">Use a custom proxy location:</string>
+          <string comment="Meant is the proxy for SSHeepass-Browser">Use a custom proxy location:</string>
          </property>
         </widget>
        </item>

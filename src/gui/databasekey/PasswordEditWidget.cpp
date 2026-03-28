@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2018 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2018 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -102,7 +102,7 @@ void PasswordEditWidget::initComponent()
 
     m_ui->componentDescription->setText(
         tr("<p>A password is the primary method for securing your database.</p>"
-           "<p>Good passwords are long and unique. KeePassXC can generate one for you.</p>"));
+           "<p>Good passwords are long and unique. SSHeepass can generate one for you.</p>"));
 }
 
 bool PasswordEditWidget::validate(QString& errorMessage) const

@@ -1,6 +1,6 @@
 /*
  *  Copyright (C) 2010 Felix Geyer <debfx@fobos.de>
- *  Copyright (C) 2020 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2020 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -69,7 +69,7 @@ int main(int argc, char** argv)
     Application app(argc, argv);
     // don't set organizationName as that changes the return value of
     // QStandardPaths::writableLocation(QDesktopServices::DataLocation)
-    Application::setApplicationName("KeePassXC");
+    Application::setApplicationName("SSHeepass");
     Application::setApplicationVersion(KEEPASSXC_VERSION);
     app.setProperty("KPXC_QUALIFIED_APPNAME", "org.keepassxc.KeePassXC");
 
@@ -80,7 +80,7 @@ int main(int argc, char** argv)
     }
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QObject::tr("KeePassXC - cross-platform password manager"));
+    parser.setApplicationDescription(QObject::tr("SSHeepass - cross-platform password manager"));
     parser.addPositionalArgument(
         "filename(s)", QObject::tr("filenames of the password databases to open (*.kdbx)"), "[filename(s)]");
 
@@ -163,13 +163,13 @@ int main(int argc, char** argv)
                 app.sendFileNamesToRunningInstance(fileNames);
             }
 
-            qWarning() << QObject::tr("Another instance of KeePassXC is already running.").toUtf8().constData();
+            qWarning() << QObject::tr("Another instance of SSHeepass is already running.").toUtf8().constData();
         }
         return EXIT_SUCCESS;
     }
 
     if (parser.isSet(lockOption)) {
-        qWarning() << QObject::tr("KeePassXC is not running. No open database to lock").toUtf8().constData();
+        qWarning() << QObject::tr("SSHeepass is not running. No open database to lock").toUtf8().constData();
 
         // still return with EXIT_SUCCESS because when used within a script for ensuring that there is no unlocked
         // keepass database (e.g. screen locking) we can consider it as successful
@@ -180,7 +180,7 @@ int main(int argc, char** argv)
         QString error = QObject::tr("Fatal error while testing the cryptographic functions.");
         error.append("\n");
         error.append(Crypto::errorString());
-        MessageBox::critical(nullptr, QObject::tr("KeePassXC - Error"), error);
+        MessageBox::critical(nullptr, QObject::tr("SSHeepass - Error"), error);
         return EXIT_FAILURE;
     }
 

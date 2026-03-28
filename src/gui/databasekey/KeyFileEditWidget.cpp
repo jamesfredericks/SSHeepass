@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2018 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2018 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -46,7 +46,7 @@ bool KeyFileEditWidget::addToCompositeKey(QSharedPointer<CompositeKey> key)
     if (fileKey->type() != FileKey::KeePass2XMLv2 && fileKey->type() != FileKey::Hashed) {
         QMessageBox::warning(getMainWindow(),
                              tr("Old key file format"),
-                             tr("You selected a key file in an old format which KeePassXC<br>"
+                             tr("You selected a key file in an old format which SSHeepass<br>"
                                 "may stop supporting in the future.<br><br>"
                                 "Please consider generating a new key file instead."),
                              QMessageBox::Ok);

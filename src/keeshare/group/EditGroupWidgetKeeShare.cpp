@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2018 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2018 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -119,7 +119,7 @@ void EditGroupWidgetKeeShare::updateSharingState()
             }
         }
         if (!supported) {
-            m_ui->messageWidget->showMessage(tr("Your KeePassXC version does not support sharing this container type.\n"
+            m_ui->messageWidget->showMessage(tr("Your SSHeepass version does not support sharing this container type.\n"
                                                 "Supported extensions are: %1.")
                                                  .arg(supportedExtensions.join(", ")),
                                              MessageWidget::Warning);

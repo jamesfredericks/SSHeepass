@@ -143,6 +143,7 @@ set(gui_SOURCES
         gui/Icons.cpp
         gui/SearchWidget.cpp
         gui/SettingsWidget.cpp
+        gui/SshTerminalWidget.cpp
         gui/SortFilterHideProxyModel.cpp
         gui/SquareSvgWidget.cpp
         gui/ShortcutSettingsPage.cpp
@@ -382,6 +383,7 @@ target_link_libraries(keepassxc_core
         ${MINIZIP_LIBRARIES}
         ${ARGON2_LIBRARIES}
         ${KEYUTILS_LIBRARIES}
+        ${LIBSSH_LIBRARIES}
         ${thirdparty_LIBRARIES})
 
 # GUI Library Definition

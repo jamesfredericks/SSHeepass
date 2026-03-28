@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2023 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2023 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -23,7 +23,7 @@
 class Database;
 
 /**
- * Pure-virtual base class for KeePassXC database settings widgets.
+ * Pure-virtual base class for SSHeepass database settings widgets.
  */
 class DatabaseSettingsWidget : public SettingsWidget
 {

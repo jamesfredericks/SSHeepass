@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2020 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2020 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -101,9 +101,9 @@ void HibpDownloader::validate()
         // HIBP requires clients to specify a user agent in the request
         // (https://haveibeenpwned.com/API/v3#UserAgent); however, in order
         // to minimize the amount of information we expose about ourselves,
-        // we don't add the KeePassXC version number or platform.
+        // we don't add the SSHeepass version number or platform.
         auto request = QNetworkRequest(url);
-        request.setRawHeader("User-Agent", "KeePassXC");
+        request.setRawHeader("User-Agent", "SSHeepass");
 
         // Finally, submit the request to HIBP.
         auto reply = getNetMgr()->get(request);

@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2022 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2022 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -126,7 +126,7 @@ bool WindowsHello::setKey(const QUuid& dbUuid, const QByteArray& data)
     // Encrypt the data using AES-256-CBC
     SymmetricCipher cipher;
     if (!cipher.init(SymmetricCipher::Aes256_GCM, SymmetricCipher::Encrypt, key, challenge)) {
-        m_error = QObject::tr("Failed to init KeePassXC crypto.");
+        m_error = QObject::tr("Failed to init SSHeepass crypto.");
         return false;
     }
     QByteArray encrypted = data;
@@ -165,7 +165,7 @@ bool WindowsHello::getKey(const QUuid& dbUuid, QByteArray& data)
     // Decrypt the data using the generated key and IV from above
     SymmetricCipher cipher;
     if (!cipher.init(SymmetricCipher::Aes256_GCM, SymmetricCipher::Decrypt, key, challenge)) {
-        m_error = QObject::tr("Failed to init KeePassXC crypto.");
+        m_error = QObject::tr("Failed to init SSHeepass crypto.");
         return false;
     }
 

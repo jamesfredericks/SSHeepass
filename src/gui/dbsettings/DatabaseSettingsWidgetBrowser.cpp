@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2024 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2024 SSHeepass Team <team@keepassxc.org>
  *  Copyright (C) 2018 Sami Vänttinen <sami.vanttinen@protonmail.com>
  *
  *  This program is free software: you can redistribute it and/or modify
@@ -176,7 +176,7 @@ void DatabaseSettingsWidgetBrowser::removeSharedEncryptionKeys()
 
     if (keysToRemove.isEmpty()) {
         MessageBox::information(
-            this, tr("No keys found"), tr("No shared encryption keys found in KeePassXC settings."), MessageBox::Ok);
+            this, tr("No keys found"), tr("No shared encryption keys found in SSHeepass settings."), MessageBox::Ok);
         return;
     }
 
@@ -187,7 +187,7 @@ void DatabaseSettingsWidgetBrowser::removeSharedEncryptionKeys()
     const int count = keysToRemove.count();
     MessageBox::information(this,
                             tr("Removed keys from database"),
-                            tr("Successfully removed %n encryption key(s) from KeePassXC settings.", "", count),
+                            tr("Successfully removed %n encryption key(s) from SSHeepass settings.", "", count),
                             MessageBox::Ok);
 }
 

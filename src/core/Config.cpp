@@ -1,5 +1,5 @@
 /*
- *  Copyright (C) 2024 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2024 SSHeepass Team <team@keepassxc.org>
  *  Copyright (C) 2011 Felix Geyer <debfx@fobos.de>
  *
  *  This program is free software: you can redistribute it and/or modify
@@ -523,7 +523,7 @@ Config::~Config() = default;
 
 void Config::init(const QString& configFileName, const QString& localConfigFileName)
 {
-    // Upgrade from previous KeePassXC version which stores its config
+    // Upgrade from previous SSHeepass version which stores its config
     // in AppData/Local on Windows instead of AppData/Roaming.
     // Move file to correct location before continuing.
     if (!localConfigFileName.isEmpty() && QFile::exists(localConfigFileName) && !QFile::exists(configFileName)) {
@@ -534,7 +534,7 @@ void Config::init(const QString& configFileName, const QString& localConfigFileN
     }
 
 #if defined(Q_OS_LINUX)
-    // Upgrade from previous KeePassXC version which stores its config
+    // Upgrade from previous SSHeepass version which stores its config
     // in ~/.cache on Linux instead of ~/.local/state.
     // Move file to correct location before continuing.
     if (!QFile::exists(localConfigFileName)) {

@@ -447,9 +447,9 @@ if(WIN32)
 endif()
 
 if(APPLE AND WITH_APP_BUNDLE OR WIN32)
-    set(PROGNAME KeePassXC)
+    set(PROGNAME SSHeepass)
 else()
-    set(PROGNAME keepassxc)
+    set(PROGNAME ssheepass)
 endif()
 
 if(WIN32)
@@ -631,6 +631,11 @@ if(NOT ZXCVBN_LIBRARIES)
     add_subdirectory(src/thirdparty/zxcvbn)
     set(ZXCVBN_LIBRARIES zxcvbn)
 endif(NOT ZXCVBN_LIBRARIES)
+
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(LIBSSH REQUIRED libssh)
+include_directories(SYSTEM ${LIBSSH_INCLUDE_DIRS})
+link_directories(${LIBSSH_LIBRARY_DIRS})
 
 add_subdirectory(src)
 add_subdirectory(share)

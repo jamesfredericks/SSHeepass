@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2020 KeePassXC Team <team@keepassxc.org>
+ * Copyright (C) 2020 SSHeepass Team <team@keepassxc.org>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -179,7 +179,7 @@ void NixUtils::setLaunchAtStartup(bool enable)
 
     QMap<QString, QVariant> options;
     options["autostart"] = QVariant(enable);
-    options["reason"] = QVariant("Launch KeePassXC at startup");
+    options["reason"] = QVariant("Launch SSHeepass at startup");
     int token = QRandomGenerator::global()->bounded(1000, 9999);
     options["handle_token"] = QVariant(QString("org/keepassxc/KeePassXC/%1").arg(token));
 

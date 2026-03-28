@@ -1,6 +1,6 @@
 /*
  *  Copyright (C) 2012 Felix Geyer <debfx@fobos.de>
- *  Copyright (C) 2017 KeePassXC Team <team@keepassxc.org>
+ *  Copyright (C) 2017 SSHeepass Team <team@keepassxc.org>
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -291,7 +291,7 @@ void AutoType::executeAutoTypeActions(const Entry* entry,
         if (!macUtils()->enableAccessibility()) {
             MessageBox::information(nullptr,
                                     tr("Permission Required"),
-                                    tr("KeePassXC requires the Accessibility permission in order to perform entry "
+                                    tr("SSHeepass requires the Accessibility permission in order to perform entry "
                                        "level Auto-Type. If you already granted permission, you may have to restart "
                                        "KeePassXC."));
             return;
@@ -393,7 +393,7 @@ void AutoType::performAutoTypeWithSequence(const Entry* entry, const QString& se
 
 void AutoType::startGlobalAutoType(const QString& search)
 {
-    // Never Auto-Type into KeePassXC itself
+    // Never Auto-Type into SSHeepass itself
     if (getMainWindow() && (qApp->activeWindow() || qApp->activeModalWidget())) {
         return;
     }
@@ -401,7 +401,7 @@ void AutoType::startGlobalAutoType(const QString& search)
     m_windowForGlobal = m_plugin->activeWindow();
     m_windowTitleForGlobal = m_plugin->activeWindowTitle();
 #ifdef Q_OS_MACOS
-    // Determine if the user has given proper permissions to KeePassXC to perform Auto-Type
+    // Determine if the user has given proper permissions to SSHeepass to perform Auto-Type
     static bool accessibilityChecked = false;
     if (!accessibilityChecked) {
         if (macUtils()->enableAccessibility() && macUtils()->enableScreenRecording()) {
@@ -411,9 +411,9 @@ void AutoType::startGlobalAutoType(const QString& search)
             MessageBox::information(
                 nullptr,
                 tr("Permission Required"),
-                tr("KeePassXC requires the Accessibility and Screen Recorder permission in order to perform global "
+                tr("SSHeepass requires the Accessibility and Screen Recorder permission in order to perform global "
                    "Auto-Type. Screen Recording is necessary to use the window title to find entries. If you "
-                   "already granted permission, you may have to restart KeePassXC."));
+                   "already granted permission, you may have to restart SSHeepass."));
             return;
         }
     }
